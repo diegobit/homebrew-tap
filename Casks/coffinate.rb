@@ -8,7 +8,7 @@ cask "coffinate" do
   homepage "https://github.com/diegobit/coffinate"
 
   depends_on arch: :arm64
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Coffinate.app"
   binary "#{appdir}/Coffinate.app/Contents/MacOS/coffinate"
