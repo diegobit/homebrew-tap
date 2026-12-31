@@ -1,6 +1,6 @@
 cask "coffinate" do
-  version "0.4.0"
-  sha256 "3a4341b81ebb74825b93df25e94be2c78c2aba89fe3fddfa587632d2ebe18800"
+  version "0.5.0"
+  sha256 "ac9a10e2f23198ee307bafe803d640320c37023392e22b6ea65ad3bbf5e8e9d2"
 
   url "https://github.com/diegobit/coffinate/releases/download/v#{version}/Coffinate-v#{version}-arm64.zip"
   name "Coffinate"
@@ -21,7 +21,8 @@ cask "coffinate" do
   ]
 
   caveats <<~EOS
-    Coffinate is ad-hoc signed (not notarized). If macOS Gatekeeper blocks it on first launch, run:
+    Coffinate requires macOS 14.4 or later on Apple silicon.
+    The app is ad-hoc signed. If Gatekeeper blocks the first launch, run
       xattr -cr #{appdir}/Coffinate.app
   EOS
 end
