@@ -1,6 +1,6 @@
 cask "coffinate" do
-  version "0.2.0"
-  sha256 "07f530a97e938f80118a8315a9af69dcea3678907b558b824355144d8f77213a"
+  version "0.3.1"
+  sha256 "d20e4320d1dfbb09d6d7d2af581cd956838298c55351826c5037b3cc9462e2a5"
 
   url "https://github.com/diegobit/coffinate/releases/download/v#{version}/Coffinate-v#{version}-arm64.zip"
   name "Coffinate"
