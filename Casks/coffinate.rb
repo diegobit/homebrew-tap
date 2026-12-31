@@ -1,6 +1,6 @@
 cask "coffinate" do
-  version "0.5.0"
-  sha256 "ac9a10e2f23198ee307bafe803d640320c37023392e22b6ea65ad3bbf5e8e9d2"
+  version "0.5.1"
+  sha256 "d00d2454736fe558ebedce39b504adaaa670f8ea7fe78e2cf385b3b2f8adad27"
 
   url "https://github.com/diegobit/coffinate/releases/download/v#{version}/Coffinate-v#{version}-arm64.zip"
   name "Coffinate"
@@ -15,14 +15,16 @@ cask "coffinate" do
 
   uninstall quit: "com.diegobit.coffinate"
 
-  zap trash: [
-    "~/Library/Application Support/Coffinate",
-    "~/Library/LaunchAgents/com.diegobit.coffinate.lid.plist",
-  ]
+  zap trash: "~/Library/Application Support/Coffinate/settings.json"
 
   caveats <<~EOS
     Coffinate requires macOS 14.4 or later on Apple silicon.
+    Before uninstalling, Disconnect Claude Code and Codex in Settings,
+    turn off Night Shift and closed-lid mode, then quit Coffinate.
+    If you installed helpers, run this before removing the app and retry on error:
+      "#{appdir}/Coffinate.app/Contents/Resources/setup.sh" --remove
+    Uninstall leaves hooks and helpers in place. Zap only removes settings.json.
     The app is ad-hoc signed. If Gatekeeper blocks the first launch, run
-      xattr -cr #{appdir}/Coffinate.app
+      xattr -cr "#{appdir}/Coffinate.app"
   EOS
 end
